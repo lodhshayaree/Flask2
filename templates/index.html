@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Translator 🤖</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #ff6363;
+        }
+        form input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        form button {
+            background: #ff6363;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        form button:hover {
+            background: #ff4040;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #333;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emoji Translator 🤖</h1>
+        <form method="POST">
+            <input type="text" name="sentence" placeholder="Type your sentence..." required>
+            <br>
+            <button type="submit">Translate</button>
+        </form>
+        {% if translated_text %}
+        <div class="result">
+            <p><strong>Translation:</strong> {{ translated_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
